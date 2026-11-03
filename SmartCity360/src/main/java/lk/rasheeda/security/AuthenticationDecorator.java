@@ -28,7 +28,7 @@ public class AuthenticationDecorator extends DataStreamDecorator{
     @Override
     public String getDescription() {
 
-        return wrappedStream.getDescription() + "Authentication";
+        return wrappedStream.getDescription() + " + Authentication";
 
     }
 }
