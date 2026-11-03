@@ -9,6 +9,8 @@ public abstract class DataStreamDecorator implements DataStream{
     }
 
 
+
+
     @Override
     public byte[] readData() {
         return wrappedStream.readData();
