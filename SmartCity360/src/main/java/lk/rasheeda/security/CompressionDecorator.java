@@ -6,7 +6,7 @@ import java.util.zip.GZIPOutputStream;
 
 public class CompressionDecorator extends DataStreamDecorator{
 
-    protected CompressionDecorator(DataStream wrappedStream) {
+    public CompressionDecorator(DataStream wrappedStream) {
         super(wrappedStream);
     }
 

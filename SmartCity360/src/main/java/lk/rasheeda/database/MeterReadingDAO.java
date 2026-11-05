@@ -1,6 +1,8 @@
 package lk.rasheeda.database;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class MeterReadingDAO {
 
@@ -64,6 +66,71 @@ public class MeterReadingDAO {
             throw new RuntimeException(e);
 
         }
+    }
+
+
+    public byte[] findProtectedDataById(int readingId)
+            throws SQLException {
+
+        String sql = """
+            SELECT protected_payload
+            FROM meter_readings
+            WHERE id = ?
+            """;
+
+        try (Connection connection =
+                     DriverManager.getConnection(DB_URL);
+
+             PreparedStatement statement =
+                     connection.prepareStatement(sql)) {
+
+            statement.setInt(1, readingId);
+
+            try (ResultSet result = statement.executeQuery()) {
+
+                if (result.next()) {
+                    return result.getBytes("protected_payload");
+                }
+
+                return null;
+            }
+        }
+    }
+
+
+    public List<MeterReadingRow> findRecent()
+            throws SQLException {
+
+        String sql = """
+            SELECT id, meter_id, recorded_at,
+                   length(protected_payload) AS payload_bytes
+            FROM meter_readings
+            ORDER BY id DESC
+            LIMIT 30
+            """;
+
+        List<MeterReadingRow> rows = new ArrayList<>();
+
+        try (Connection connection =
+                     DriverManager.getConnection(DB_URL);
+
+             PreparedStatement statement =
+                     connection.prepareStatement(sql);
+
+             ResultSet result = statement.executeQuery()) {
+
+            while (result.next()) {
+
+                rows.add(new MeterReadingRow(
+                        result.getInt("id"),
+                        result.getString("meter_id"),
+                        result.getString("recorded_at"),
+                        result.getInt("payload_bytes")
+                ));
+            }
+        }
+
+        return rows;
     }
 
 }

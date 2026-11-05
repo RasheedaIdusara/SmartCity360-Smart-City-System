@@ -14,7 +14,7 @@ public class EncryptionDecorator extends DataStreamDecorator {
     private final SecureRandom random = new SecureRandom();
 
 
-    protected EncryptionDecorator(DataStream wrappedStream, SecretKey SecretKey) {
+    public EncryptionDecorator(DataStream wrappedStream, SecretKey SecretKey) {
         super(wrappedStream);
         this.SecretKey = SecretKey;
     }

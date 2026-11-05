@@ -1,26 +1,46 @@
+
 package lk.rasheeda;
 
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+
+import java.util.Objects;
 
 public class MainApp extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
 
-        Button button = new Button("SmartCity360");
+        FXMLLoader loader = new FXMLLoader(
+                Objects.requireNonNull(
+                        getClass().getResource(
+                                "/fxml/security-dashboard.fxml"
+                        )
+                )
+        );
 
-        StackPane root = new StackPane(button);
+        Parent root = loader.load();
 
-        Scene scene = new Scene(root, 800, 600);
+        Scene scene = new Scene(root, 1180, 720);
+
+        scene.getStylesheets().add(
+                Objects.requireNonNull(
+                        getClass().getResource(
+                                "/css/security.css"
+                        )
+                ).toExternalForm()
+        );
+
+        stage.setTitle("SmartCity360 - Security Management");
+
+        stage.setMinWidth(980);
+        stage.setMinHeight(650);
 
         stage.setScene(scene);
-        stage.setTitle("SmartCity360");
         stage.show();
-
     }
 
     public static void main(String[] args) {

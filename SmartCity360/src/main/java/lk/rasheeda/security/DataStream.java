@@ -1,5 +1,5 @@
 package lk.rasheeda.security;
-interface DataStream {
+public interface DataStream {
 
     byte[] readData();
 
