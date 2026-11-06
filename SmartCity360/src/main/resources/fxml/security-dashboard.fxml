@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane styleClass="app-root" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="lk.rasheeda.controller.SecurityDashboardController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT"
+              spacing="20"
+              styleClass="topbar">
+
+            <VBox spacing="4">
+                <Label text="SmartCity360"
+                       styleClass="brand-title"/>
+
+                <Label text="Urban Infrastructure Management"
+                       styleClass="brand-subtitle"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="PART A · DECORATOR PATTERN"
+                   styleClass="topbar-tag"/>
+
+            <Label text="● LOCAL DEMO"
+                   styleClass="status-chip"/>
+
+        </HBox>
+
+    </top>
+
+    <!-- Main Content -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    styleClass="scroll-panel">
+
+            <content>
+                <VBox spacing="22"
+                      alignment="TOP_CENTER"
+                      styleClass="page-content">
+
+                    <!-- Page Heading -->
+                    <VBox spacing="6" maxWidth="1180">
+
+                        <Label text="Security Management"
+                               styleClass="page-title"/>
+
+                        <Label text="Protect energy meter data with dynamic security layers."
+                               styleClass="page-subtitle"/>
+
+                    </VBox>
+
+                    <!-- Input & Security Cards -->
+                    <HBox spacing="20"
+                          alignment="TOP_LEFT"
+                          maxWidth="1180">
+
+                        <!-- Meter Input -->
+                        <VBox spacing="16"
+                              prefWidth="560"
+                              HBox.hgrow="ALWAYS"
+                              styleClass="panel">
+
+                            <Label text="Energy Meter Details"
+                                   styleClass="card-title"/>
+
+                            <Label text="Enter information from an energy meter."
+                                   styleClass="card-subtitle"/>
+
+                            <VBox spacing="7">
+                                <Label text="Meter ID"
+                                       styleClass="field-label"/>
+
+                                <TextField fx:id="meterIdField"
+                                           promptText="e.g. EM001"
+                                           styleClass="form-field"/>
+                            </VBox>
+
+                            <VBox spacing="7">
+                                <Label text="Energy Usage (kWh)"
+                                       styleClass="field-label"/>
+
+                                <TextField fx:id="usageField"
+                                           promptText="e.g. 125.5"
+                                           styleClass="form-field"/>
+                            </VBox>
+
+                            <VBox spacing="7">
+                                <Label text="Access Token"
+                                       styleClass="field-label"/>
+
+                                <PasswordField fx:id="tokenField"
+                                               promptText="Enter demo token"
+                                               styleClass="form-field"/>
+                            </VBox>
+
+                            <Label text="Demo token: DEMO123 (testing only)"
+                                   styleClass="helper-text"/>
+
+                            <HBox spacing="12">
+                                <Button text="Process Reading"
+                                        onAction="#handleProcess"
+                                        styleClass="primary-button"/>
+
+                                <Button text="Load Demo"
+                                        onAction="#handleLoadDemo"
+                                        styleClass="secondary-button"/>
+
+                                <Button text="Clear"
+                                        onAction="#handleClear"
+                                        styleClass="secondary-button"/>
+                            </HBox>
+
+                        </VBox>
+
+                        <!-- Security Layers -->
+                        <VBox spacing="18"
+                              prefWidth="440"
+                              HBox.hgrow="ALWAYS"
+                              styleClass="panel">
+
+                            <Label text="Security Layers"
+                                   styleClass="card-title"/>
+
+                            <Label text="Select features to apply dynamically."
+                                   styleClass="card-subtitle"/>
+
+                            <VBox spacing="18">
+
+                                <CheckBox fx:id="authenticationCheck"
+                                          text="Authentication"
+                                          selected="true"
+                                          styleClass="layer-checkbox"/>
+
+                                <CheckBox fx:id="compressionCheck"
+                                          text="GZIP Compression"
+                                          selected="true"
+                                          styleClass="layer-checkbox"/>
+
+                                <CheckBox fx:id="encryptionCheck"
+                                          text="AES-GCM Encryption"
+                                          selected="true"
+                                          styleClass="layer-checkbox"/>
+
+                            </VBox>
+
+                            <Region prefHeight="10"/>
+
+                            <Label text="Decorator Execution"
+                                   styleClass="field-label"/>
+
+                            <Label text="Authenticate → Compress → Encrypt"
+                                   wrapText="true"
+                                   styleClass="pipeline-label"/>
+
+                            <Label text="Layer selection is for demonstrating the Decorator Pattern, not for production security configuration."
+                                   wrapText="true"
+                                   styleClass="helper-text"/>
+
+                        </VBox>
+                    </HBox>
+
+                    <!-- Processed Output -->
+                    <VBox spacing="14"
+                          maxWidth="1180"
+                          styleClass="panel">
+
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <Label text="Processed Data"
+                                   styleClass="card-title"/>
+
+                            <Region HBox.hgrow="ALWAYS"/>
+
+                            <Label fx:id="statusLabel"
+                                   text="Ready to process"
+                                   styleClass="status-label"/>
+                        </HBox>
+
+                        <Label fx:id="layerSummaryLabel"
+                               text="No processing performed yet."
+                               wrapText="true"
+                               styleClass="card-subtitle"/>
+
+                        <TextArea fx:id="outputArea"
+                                  editable="false"
+                                  wrapText="true"
+                                  prefRowCount="5"
+                                  promptText="Processed payload will appear here..."
+                                  styleClass="output-box"/>
+
+                        <HBox spacing="12">
+                            <Button fx:id="saveButton"
+                                    text="Save to SQLite"
+                                    onAction="#handleSave"
+                                    disable="true"
+                                    styleClass="primary-button"/>
+
+                            <Button fx:id="recoverButton"
+                                    text="Recover Selected"
+                                    onAction="#handleRecoverSelected"
+                                    styleClass="secondary-button"/>
+
+                        </HBox>
+
+                        <Label text="Database actions will be connected in the next development step."
+                               styleClass="helper-text"/>
+
+                    </VBox>
+
+                    <!-- Database Table -->
+                    <VBox spacing="14"
+                          maxWidth="1180"
+                          styleClass="panel">
+
+                        <HBox alignment="CENTER_LEFT">
+
+                            <Label text="Stored Meter Readings"
+                                   styleClass="card-title"/>
+
+                            <Region HBox.hgrow="ALWAYS"/>
+
+                            <Label text="SQLite Database"
+                                   styleClass="topbar-tag"/>
+                        </HBox>
+
+                        <TableView fx:id="readingsTable"
+                                   prefHeight="200">
+
+                            <placeholder>
+                                <Label text="Stored readings will appear after database integration."/>
+                            </placeholder>
+
+                            <columns>
+                                <TableColumn fx:id="idColumn"
+                                             text="ID"
+                                             prefWidth="90"/>
+
+                                <TableColumn fx:id="meterIdColumn"
+                                             text="Meter ID"
+                                             prefWidth="200"/>
+
+                                <TableColumn fx:id="recordedAtColumn"
+                                             text="Recorded At"
+                                             prefWidth="260"/>
+
+                                <TableColumn fx:id="payloadSizeColumn"
+                                             text="Payload Size"
+                                             prefWidth="200"/>
+                            </columns>
+
+                        </TableView>
+
+                    </VBox>
+
+                </VBox>
+            </content>
+
+        </ScrollPane>
+    </center>
+
+
+</BorderPane>

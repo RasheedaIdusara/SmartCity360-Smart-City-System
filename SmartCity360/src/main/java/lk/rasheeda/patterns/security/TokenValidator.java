@@ -1,4 +1,4 @@
-package lk.rasheeda.security;
+package lk.rasheeda.patterns.security;
 
 public interface TokenValidator {
 

@@ -1,7 +1,6 @@
-package lk.rasheeda.security;
+package lk.rasheeda.patterns.security;
 
 import javax.crypto.KeyGenerator;
-import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.security.NoSuchAlgorithmException;
 import java.util.Base64;

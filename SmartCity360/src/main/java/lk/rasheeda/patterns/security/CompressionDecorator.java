@@ -1,4 +1,4 @@
-package lk.rasheeda.security;
+package lk.rasheeda.patterns.security;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;

@@ -1,5 +1,5 @@
 
-package lk.rasheeda.security;
+package lk.rasheeda.patterns.security;
 
 import lk.rasheeda.database.MeterReadingDAO;
 
