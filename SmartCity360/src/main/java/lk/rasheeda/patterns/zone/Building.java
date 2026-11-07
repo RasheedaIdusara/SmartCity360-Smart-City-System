@@ -33,6 +33,12 @@ public class Building implements ZoneComponent{
     }
 
     @Override
+    public void restorePower() {
+        powerOn = true;
+        System.out.println(name + " power restored");
+    }
+
+    @Override
     public double reportUsage() {
         return energyUsage;
     }

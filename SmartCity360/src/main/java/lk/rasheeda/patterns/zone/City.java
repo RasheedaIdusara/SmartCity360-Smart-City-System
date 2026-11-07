@@ -33,6 +33,13 @@ public class City implements ZoneComponent{
     }
 
     @Override
+    public void restorePower() {
+        for (District district : districts) {
+            district.restorePower();
+        }
+    }
+
+    @Override
     public double reportUsage() {
 
         double total = 0;

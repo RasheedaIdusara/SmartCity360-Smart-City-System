@@ -6,6 +6,8 @@ public interface ZoneComponent {
 
     void shutdownPower();
 
+    void restorePower();
+
     double reportUsage();
 
 }

@@ -149,7 +149,19 @@ public class ZoneDAO {
     }
 
 
+
     public int shutdownZone(ZoneComponent zone) throws SQLException {
+        return setZonePower(zone, false);
+    }
+
+    public int restoreZone(ZoneComponent zone) throws SQLException {
+        return setZonePower(zone, true);
+    }
+
+    private int setZonePower(
+            ZoneComponent zone,
+            boolean powerOn
+    ) throws SQLException {
 
         List<Building> buildings = new ArrayList<>();
 
@@ -163,8 +175,8 @@ public class ZoneDAO {
 
         String sql = """
             UPDATE building
-            SET power_on = 0
-            WHERE id = ? AND power_on = 1
+            SET power_on = ?
+            WHERE id = ? AND power_on <> ?
             """;
 
         try (Connection connection =
@@ -175,21 +187,26 @@ public class ZoneDAO {
             try (PreparedStatement ps =
                          connection.prepareStatement(sql)) {
 
+                int state = powerOn ? 1 : 0;
                 int updated = 0;
 
                 for (Building building : buildings) {
 
                     if (building.getId() <= 0) {
                         throw new SQLException(
-                                "Building has no database ID."
+                                "Invalid database building ID."
                         );
                     }
 
-                    ps.setInt(1, building.getId());
+                    ps.setInt(1, state);
+                    ps.setInt(2, building.getId());
+                    ps.setInt(3, state);
+
                     updated += ps.executeUpdate();
                 }
 
                 connection.commit();
+
                 return updated;
 
             } catch (SQLException | RuntimeException e) {
@@ -202,6 +219,7 @@ public class ZoneDAO {
             }
         }
     }
+
 
     private void collectBuildings(
             ZoneComponent zone,

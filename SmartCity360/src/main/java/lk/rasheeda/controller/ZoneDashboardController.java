@@ -335,4 +335,67 @@ public class ZoneDashboardController {
     }
 
 
+    @FXML
+    private void handleRestorePower() {
+
+        TreeItem<ZoneComponent> selected =
+                zoneTree.getSelectionModel().getSelectedItem();
+
+        if (selected == null) {
+            statusLabel.setText("Please select a zone first.");
+            return;
+        }
+
+        ZoneComponent zone = selected.getValue();
+
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+
+        confirm.setTitle("Restore Power");
+        confirm.setHeaderText(
+                "Restore power for " + zone.getName() + "?"
+        );
+        confirm.setContentText(
+                "All buildings inside this zone will be powered ON."
+        );
+
+        confirm.getButtonTypes().setAll(
+                ButtonType.YES,
+                ButtonType.CANCEL
+        );
+
+        if (confirm.showAndWait().orElse(ButtonType.CANCEL)
+                != ButtonType.YES) {
+            return;
+        }
+
+        try {
+            // Update SQLite first
+            int updated = zoneDAO.restoreZone(zone);
+
+            // Execute Composite Pattern operation
+            zone.restorePower();
+
+            // Update TreeView display
+            zoneTree.refresh();
+
+            if (updated == 0) {
+                statusLabel.setText(
+                        zone.getName() + " is already powered ON."
+                );
+            } else {
+                statusLabel.setText(
+                        "Power restored: "
+                                + updated + " building(s) updated."
+                );
+            }
+
+        } catch (Exception e) {
+            statusLabel.setText(
+                    "Restore failed: " + e.getMessage()
+            );
+        }
+    }
+
+
+
 }

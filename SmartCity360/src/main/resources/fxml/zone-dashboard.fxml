@@ -79,6 +79,17 @@
                -fx-background-radius: 6;"/>
 
 
+                <Button text="Restore Power"
+                        onAction="#handleRestorePower"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: #16A34A;
+               -fx-text-fill: white;
+               -fx-font-weight: bold;
+               -fx-padding: 12;
+               -fx-background-radius: 6;"/>
+
+
+
                 <Label fx:id="statusLabel"
                        text="Ready"
                        wrapText="true"

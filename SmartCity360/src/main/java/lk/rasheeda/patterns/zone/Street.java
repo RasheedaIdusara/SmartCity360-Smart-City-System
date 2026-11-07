@@ -34,6 +34,15 @@ public class Street implements ZoneComponent{
     }
 
     @Override
+    public void restorePower() {
+
+        for (Building building : buildings) {
+            building.restorePower();
+        }
+
+    }
+
+    @Override
     public double reportUsage() {
 
         double total = 0;
