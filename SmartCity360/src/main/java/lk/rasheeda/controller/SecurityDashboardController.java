@@ -1,9 +1,15 @@
 
 package lk.rasheeda.controller;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 
+import javafx.stage.Stage;
 import lk.rasheeda.patterns.security.DemoTokenValidator;
 
 import java.util.Base64;
@@ -301,6 +307,33 @@ public class SecurityDashboardController {
             );
         }
     }
+
+
+    @FXML
+    private void handleOpenZones(ActionEvent event) {
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/fxml/zone-dashboard.fxml"
+                    )
+            );
+
+            Parent root = loader.load();
+
+            Scene scene = new Scene(root, 1180, 720);
+
+            Stage stage = (Stage) ((Node) event.getSource())
+                    .getScene()
+                    .getWindow();
+
+            stage.setScene(scene);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
 
 
 

@@ -43,4 +43,8 @@ public class City implements ZoneComponent{
 
         return total;
     }
+
+    public List<District> getDistricts() {
+        return List.copyOf(districts);
+    }
 }

@@ -44,4 +44,8 @@ public class Street implements ZoneComponent{
 
         return total;
     }
+
+    public List<Building> getBuildings() {
+        return List.copyOf(buildings);
+    }
 }

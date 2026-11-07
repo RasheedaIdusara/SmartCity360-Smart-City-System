@@ -27,6 +27,9 @@
             <Label text="● LOCAL DEMO"
                    styleClass="status-chip"/>
 
+            <Button text="Smart Zones"
+                    onAction="#handleOpenZones"/>
+
         </HBox>
 
     </top>

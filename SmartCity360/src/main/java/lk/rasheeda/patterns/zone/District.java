@@ -42,4 +42,8 @@ public class District implements ZoneComponent{
 
         return total;
     }
+
+    public List<Street> getStreets() {
+        return List.copyOf(streets);
+    }
 }
