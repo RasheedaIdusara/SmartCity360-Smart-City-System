@@ -13,11 +13,31 @@ public abstract class ComplaintHandler {
 
     protected void forward(Complaint complaint) {
 
+        String currentHandler =
+                this.getClass().getSimpleName();
+
         if (nextHandler != null) {
+
+            String nextHandlerName =
+                    nextHandler.getClass().getSimpleName();
+
+            // Record forwarding history
+            complaint.addHistory(
+                    currentHandler,
+                    "FORWARDED",
+                    "Forwarded to " + nextHandlerName
+            );
+
 
             nextHandler.handle(complaint);
 
         } else {
+
+            complaint.addHistory(
+                    currentHandler,
+                    "NO_HANDLER",
+                    "No next handler available"
+            );
 
             complaint.markUnresolved();
 

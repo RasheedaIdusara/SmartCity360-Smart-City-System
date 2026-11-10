@@ -3,6 +3,11 @@ package lk.rasheeda.patterns.complaint;
 
 import lk.rasheeda.model.complaint.ComplaintSeverity;
 import lk.rasheeda.model.complaint.ComplaintStatus;
+import lk.rasheeda.model.complaint.EscalationEntry;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Complaint {
 
@@ -15,7 +20,8 @@ public class Complaint {
     private ComplaintStatus status;
     private String assignedTo;
 
-
+    // Escalation History
+    private final List<EscalationEntry> history = new ArrayList<>();
 
     public Complaint(
             String complaintId,
@@ -32,6 +38,13 @@ public class Complaint {
 
         this.status = ComplaintStatus.SUBMITTED;
         this.assignedTo = "Unassigned";
+
+        addHistory(
+                "System",
+                "SUBMITTED",
+                "Complaint submitted successfully"
+        );
+
     }
 
     public String getComplaintId() {
@@ -65,10 +78,44 @@ public class Complaint {
     public void assignTo(String handlerName) {
         this.assignedTo = handlerName;
         this.status = ComplaintStatus.ASSIGNED;
+
+        addHistory(
+                handlerName,
+                "ASSIGNED",
+                "Complaint assigned to " + handlerName
+        );
     }
 
     public void markUnresolved() {
         this.assignedTo = "Unassigned";
         this.status = ComplaintStatus.UNRESOLVED;
+
+        addHistory(
+                "System",
+                "UNRESOLVED",
+                "No suitable handler found"
+        );
+
     }
+
+    // Add a new escalation event
+    public void addHistory(
+            String handler,
+            String action,
+            String message
+    ) {
+
+        history.add(new EscalationEntry(
+                LocalDateTime.now(),
+                handler,
+                action,
+                message
+        ));
+    }
+
+    // Read escalation history
+    public List<EscalationEntry> getHistory() {
+        return List.copyOf(history);
+    }
+
 }

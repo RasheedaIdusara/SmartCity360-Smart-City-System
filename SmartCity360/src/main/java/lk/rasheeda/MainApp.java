@@ -1,4 +1,3 @@
-
 package lk.rasheeda;
 
 import javafx.application.Application;
@@ -17,29 +16,24 @@ public class MainApp extends Application {
         FXMLLoader loader = new FXMLLoader(
                 Objects.requireNonNull(
                         getClass().getResource(
-                                "/fxml/security-dashboard.fxml"
+                                "/fxml/main-dashboard.fxml"
                         )
                 )
         );
 
         Parent root = loader.load();
 
-        Scene scene = new Scene(root, 1180, 720);
+        Scene scene = new Scene(root, 1280, 740);
 
-        scene.getStylesheets().add(
-                Objects.requireNonNull(
-                        getClass().getResource(
-                                "/css/security.css"
-                        )
-                ).toExternalForm()
+        stage.setTitle(
+                "SmartCity360 - Urban Infrastructure Management"
         );
 
-        stage.setTitle("SmartCity360 - Security Management");
-
-        stage.setMinWidth(980);
-        stage.setMinHeight(650);
+        stage.setMinWidth(1080);
+        stage.setMinHeight(640);
 
         stage.setScene(scene);
+
         stage.show();
     }
 

@@ -1,7 +1,11 @@
 package lk.rasheeda.demo.complaint;
 
 import lk.rasheeda.model.complaint.ComplaintSeverity;
+import lk.rasheeda.model.complaint.EscalationEntry;
 import lk.rasheeda.patterns.complaint.*;
+
+import lk.rasheeda.database.ComplaintDAO;
+import java.sql.SQLException;
 
 import java.util.List;
 
@@ -67,8 +71,10 @@ public class ComplaintDemo {
                 complaint4
         );
 
+        ComplaintDAO complaintDAO = new ComplaintDAO();
 
-        // Step 5: Process each complaint
+
+        //Process each complaint
         for (Complaint complaint : complaints) {
 
             System.out.println("\n----------------------");
@@ -86,6 +92,22 @@ public class ComplaintDemo {
             // Start the Chain of Responsibility
             localStaff.handle(complaint);
 
+            try {
+
+                complaintDAO.saveComplaint(complaint);
+
+                System.out.println(
+                        "Saved to SQLite: "
+                                + complaint.getComplaintId()
+                );
+
+            } catch (SQLException e) {
+
+                System.err.println(
+                        "Database Save Failed: " + e.getMessage()
+                );
+            }
+
 
             // Step 6: Display final result
             System.out.println(
@@ -97,7 +119,23 @@ public class ComplaintDemo {
                     "Assigned To: "
                             + complaint.getAssignedTo()
             );
+
+            System.out.println("\nEscalation History:");
+
+            for (EscalationEntry entry : complaint.getHistory()) {
+
+                System.out.println(
+                        entry.timestamp()
+                                + " | " + entry.handler()
+                                + " | " + entry.action()
+                                + " | " + entry.message()
+                );
+            }
         }
+
+
+
+
 
     }
 
