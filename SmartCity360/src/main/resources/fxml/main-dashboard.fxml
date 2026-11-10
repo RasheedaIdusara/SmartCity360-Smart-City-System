@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="lk.rasheeda.controller.MainDashboardController"
+        style="-fx-background-color: #F4F7FB;">
+
+    <!-- Navigation Header -->
+    <top>
+        <VBox spacing="0">
+
+            <HBox alignment="CENTER_LEFT"
+                  spacing="15"
+                  style="-fx-background-color: white;
+                         -fx-padding: 18 28;">
+
+                <VBox spacing="4">
+                    <Label text="SmartCity360"
+                           style="-fx-font-size: 23px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #0F172A;"/>
+
+                    <Label text="Urban Infrastructure Management"
+                           style="-fx-text-fill: #64748B;"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="OODP II PROJECT"
+                       style="-fx-text-fill: #2563EB;
+                              -fx-font-weight: bold;"/>
+            </HBox>
+
+            <!-- Module Navigation -->
+            <HBox spacing="10"
+                  alignment="CENTER_LEFT"
+                  style="-fx-padding: 12 28;
+                         -fx-background-color: #EAF0F7;">
+
+                <Button text="Home"
+                        onAction="#showHome"/>
+
+                <Button text="Security"
+                        onAction="#showSecurity"/>
+
+                <Button text="Zones"
+                        onAction="#showZones"/>
+
+                <Button text="Complaints"
+                        onAction="#showComplaints"/>
+
+                <Button text="Streetlights"
+                        onAction="#showStreetlights"/>
+
+                <Button text="Policies"
+                        onAction="#showPolicies"/>
+
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Dynamic Content -->
+    <center>
+        <StackPane fx:id="pageContainer">
+
+            <!-- Default Home Screen -->
+            <ScrollPane fitToWidth="true"
+                        hbarPolicy="NEVER">
+
+                <content>
+                    <VBox spacing="24"
+                          style="-fx-padding: 35;
+                                 -fx-background-color: #F4F7FB;">
+
+                        <VBox spacing="8">
+
+                            <Label text="Welcome to SmartCity360"
+                                   style="-fx-font-size: 28px;
+                                          -fx-font-weight: bold;
+                                          -fx-text-fill: #0F172A;"/>
+
+                            <Label
+                                    text="An integrated smart city management platform powered by Object-Oriented Design Patterns."
+                                    wrapText="true"
+                                    style="-fx-text-fill: #64748B;"/>
+                        </VBox>
+
+                        <Separator/>
+
+                        <Label text="Management Modules"
+                               style="-fx-font-size: 19px;
+                                      -fx-font-weight: bold;"/>
+
+                        <VBox spacing="15">
+
+                            <Label text="PART A - Security Management"
+                                   style="-fx-font-size: 16px;
+                                          -fx-font-weight: bold;"/>
+
+                            <Label text="Decorator Pattern - Secure data streams using authentication, compression and encryption."/>
+
+                            <Separator/>
+
+                            <Label text="PART B - Smart Zone Management"
+                                   style="-fx-font-size: 16px;
+                                          -fx-font-weight: bold;"/>
+
+                            <Label text="Composite Pattern - Manage hierarchical city zones and power operations."/>
+
+                            <Separator/>
+
+                            <Label text="PART C - Complaint Management"
+                                   style="-fx-font-size: 16px;
+                                          -fx-font-weight: bold;"/>
+
+                            <Label text="Chain of Responsibility - Escalate citizen complaints through multiple handlers."/>
+
+                            <Separator/>
+
+                            <Label text="PART D - Streetlight Management"
+                                   style="-fx-font-size: 16px;
+                                          -fx-font-weight: bold;"/>
+
+                            <Label text="Flyweight Pattern - Reuse shared configurations across streetlights."/>
+
+                            <Separator/>
+
+                            <Label text="PART E - City Policy Interpreter"
+                                   style="-fx-font-size: 16px;
+                                          -fx-font-weight: bold;"/>
+
+                            <Label text="Interpreter Pattern - Evaluate city policies written in a domain-specific language."/>
+
+                        </VBox>
+
+                    </VBox>
+                </content>
+            </ScrollPane>
+
+        </StackPane>
+    </center>
+
+</BorderPane>

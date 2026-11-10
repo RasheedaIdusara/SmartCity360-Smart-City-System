@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<BorderPane
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="lk.rasheeda.controller.ComplaintDashboardController"
+        styleClass="app-root">
+
+    <stylesheets>
+        <URL value="@../css/complaint.css"/>
+    </stylesheets>
+
+    <!-- Header -->
+    <top>
+        <HBox spacing="20"
+              alignment="CENTER_LEFT"
+              styleClass="topbar">
+
+            <VBox spacing="4">
+                <Label text="SmartCity360"
+                       styleClass="brand-title"/>
+
+                <Label text="Urban Infrastructure Management"
+                       styleClass="brand-subtitle"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="PART C · CHAIN OF RESPONSIBILITY"
+                   styleClass="topbar-tag"/>
+
+            <Label text="● LOCAL DEMO"
+                   styleClass="status-chip"/>
+
+        </HBox>
+    </top>
+
+    <!-- Main Page -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    styleClass="scroll-panel">
+
+            <content>
+                <VBox spacing="22"
+                      alignment="TOP_CENTER"
+                      styleClass="page-content">
+
+                    <!-- Page Heading -->
+                    <VBox spacing="6" maxWidth="1180">
+                        <Label text="Complaint Management"
+                               styleClass="page-title"/>
+
+                        <Label text="Manage citizen complaints with dynamic escalation."
+                               styleClass="page-subtitle"/>
+                    </VBox>
+
+                    <!-- Form and Escalation Result -->
+                    <HBox spacing="20"
+                          alignment="TOP_LEFT"
+                          maxWidth="1180">
+
+                        <!-- Complaint Form -->
+                        <VBox spacing="14"
+                              prefWidth="550"
+                              HBox.hgrow="ALWAYS"
+                              styleClass="panel">
+
+                            <Label text="Submit New Complaint"
+                                   styleClass="card-title"/>
+
+                            <Label text="Enter resident and complaint details."
+                                   styleClass="card-subtitle"/>
+
+                            <Label text="Resident Name"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="residentNameField"
+                                       promptText="Enter resident name"
+                                       styleClass="form-field"/>
+
+                            <Label text="Location"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="locationField"
+                                       promptText="e.g. Colombo 01"
+                                       styleClass="form-field"/>
+
+                            <Label text="Complaint Description"
+                                   styleClass="field-label"/>
+
+                            <TextArea fx:id="descriptionArea"
+                                      promptText="Describe the issue..."
+                                      prefRowCount="3"
+                                      wrapText="true"
+                                      styleClass="form-field"/>
+
+                            <Label text="Severity Level"
+                                   styleClass="field-label"/>
+
+                            <ComboBox fx:id="severityCombo"
+                                      maxWidth="Infinity"
+                                      promptText="Select severity"
+                                      styleClass="form-field"/>
+
+                            <HBox spacing="12">
+                                <Button text="Submit Complaint"
+                                        onAction="#handleSubmit"
+                                        styleClass="primary-button"/>
+
+                                <Button text="Clear"
+                                        onAction="#handleClear"
+                                        styleClass="secondary-button"/>
+                            </HBox>
+
+                        </VBox>
+
+                        <!-- Escalation Result -->
+                        <VBox spacing="14"
+                              prefWidth="550"
+                              HBox.hgrow="ALWAYS"
+                              styleClass="panel">
+
+                            <Label text="Escalation Result"
+                                   styleClass="card-title"/>
+
+                            <Label text="Complaint ID"
+                                   styleClass="field-label"/>
+
+                            <Label fx:id="complaintIdLabel"
+                                   text="--"/>
+
+                            <Label text="Current Status"
+                                   styleClass="field-label"/>
+
+                            <Label fx:id="statusLabel"
+                                   text="Ready to submit"
+                                   styleClass="status-label"/>
+
+                            <Label text="Assigned Handler"
+                                   styleClass="field-label"/>
+
+                            <Label fx:id="assignedToLabel"
+                                   text="--"/>
+
+                            <Label text="Complaint Description"
+                                   styleClass="field-label"/>
+
+                            <TextArea fx:id="selectedDescriptionArea"
+                                      editable="false"
+                                      wrapText="true"
+                                      prefRowCount="2"
+                                      styleClass="output-box"/>
+
+                            <Label text="Escalation History"
+                                   styleClass="card-title"/>
+
+                            <TextArea fx:id="historyArea"
+                                      editable="false"
+                                      wrapText="true"
+                                      prefHeight="220"
+                                      promptText="Escalation path will appear here..."
+                                      styleClass="output-box"/>
+
+                        </VBox>
+                    </HBox>
+
+                    <!-- Stored Complaints -->
+                    <VBox spacing="14"
+                          maxWidth="1180"
+                          styleClass="panel">
+
+                        <HBox alignment="CENTER_LEFT"
+                              spacing="12">
+
+                            <Label text="Stored Complaints"
+                                   styleClass="card-title"/>
+
+                            <Region HBox.hgrow="ALWAYS"/>
+
+                            <Button text="Refresh"
+                                    onAction="#handleRefresh"
+                                    styleClass="secondary-button"/>
+                        </HBox>
+
+                        <TableView fx:id="complaintsTable"
+                                   prefHeight="260">
+
+                            <columns>
+                                <TableColumn fx:id="idColumn"
+                                             text="Complaint ID"
+                                             prefWidth="150"/>
+
+                                <TableColumn fx:id="residentColumn"
+                                             text="Resident"
+                                             prefWidth="180"/>
+
+                                <TableColumn fx:id="severityColumn"
+                                             text="Severity"
+                                             prefWidth="120"/>
+
+                                <TableColumn fx:id="descriptionColumn"
+                                             text="Description"
+                                             prefWidth="250"/>
+
+                                <TableColumn fx:id="statusColumn"
+                                             text="Status"
+                                             prefWidth="150"/>
+
+                                <TableColumn fx:id="assignedColumn"
+                                             text="Assigned To"
+                                             prefWidth="200"/>
+                            </columns>
+
+                        </TableView>
+                    </VBox>
+
+                </VBox>
+            </content>
+
+        </ScrollPane>
+    </center>
+
+</BorderPane>

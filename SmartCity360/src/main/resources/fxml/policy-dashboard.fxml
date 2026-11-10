@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<BorderPane
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="lk.rasheeda.controller.PolicyDashboardController"
+        styleClass="app-root">
+
+    <stylesheets>
+        <URL value="@../css/policy.css"/>
+    </stylesheets>
+
+    <!-- Application Header -->
+    <top>
+        <HBox spacing="18"
+              alignment="CENTER_LEFT"
+              styleClass="topbar">
+
+            <VBox spacing="4">
+                <Label text="SmartCity360"
+                       styleClass="brand-title"/>
+
+                <Label text="Urban Infrastructure Management"
+                       styleClass="brand-subtitle"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="PART E · INTERPRETER PATTERN"
+                   styleClass="topbar-tag"/>
+        </HBox>
+    </top>
+
+    <!-- Main Content -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    styleClass="scroll-panel">
+
+            <content>
+                <VBox spacing="22"
+                      alignment="TOP_CENTER"
+                      styleClass="page-content">
+
+                    <!-- Title -->
+                    <VBox spacing="6" maxWidth="1180">
+
+                        <Label text="City Policy Interpreter"
+                               styleClass="page-title"/>
+
+                        <Label
+                                text="Define, evaluate and manage city policies using a domain-specific language."
+                                styleClass="page-subtitle"/>
+                    </VBox>
+
+                    <!-- Editor and Evaluation -->
+                    <HBox spacing="20"
+                          alignment="TOP_LEFT"
+                          maxWidth="1180">
+
+                        <!-- Policy Editor -->
+                        <VBox spacing="13"
+                              prefWidth="550"
+                              HBox.hgrow="ALWAYS"
+                              styleClass="panel">
+
+                            <Label text="Policy Editor"
+                                   styleClass="card-title"/>
+
+                            <Label text="Create or evaluate a DSL-based city policy."
+                                   styleClass="card-subtitle"/>
+
+                            <Label text="Policy Name"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="policyNameField"
+                                       promptText="e.g. Combined City Policy"
+                                       styleClass="form-field"/>
+
+                            <Label text="DSL Policy Rule"
+                                   styleClass="field-label"/>
+
+                            <TextArea fx:id="ruleTextArea"
+                                      promptText="NOISE &lt;= 60 AND PARKING BETWEEN 8 AND 18"
+                                      wrapText="true"
+                                      prefRowCount="3"
+                                      styleClass="form-field"/>
+
+                            <Label
+                                    text="Example: NOISE &lt;= 60 AND PARKING BETWEEN 8 AND 18"
+                                    wrapText="true"
+                                    styleClass="rule-hint"/>
+
+                            <Separator/>
+
+                            <Label text="Current City Conditions"
+                                   styleClass="card-title"/>
+
+                            <HBox spacing="12">
+
+                                <VBox spacing="6"
+                                      HBox.hgrow="ALWAYS">
+
+                                    <Label text="Noise Level (dB)"
+                                           styleClass="field-label"/>
+
+                                    <TextField fx:id="noiseLevelField"
+                                               promptText="e.g. 55"
+                                               styleClass="form-field"/>
+                                </VBox>
+
+                                <VBox spacing="6"
+                                      HBox.hgrow="ALWAYS">
+
+                                    <Label text="Current Hour (0-23)"
+                                           styleClass="field-label"/>
+
+                                    <TextField fx:id="currentHourField"
+                                               promptText="e.g. 14"
+                                               styleClass="form-field"/>
+                                </VBox>
+
+                            </HBox>
+
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+
+                                <Button text="Evaluate Policy"
+                                        onAction="#handleEvaluate"
+                                        styleClass="primary-button"/>
+
+                                <Button text="Save Policy"
+                                        onAction="#handleSavePolicy"
+                                        styleClass="secondary-button"/>
+
+                                <Button text="Clear"
+                                        onAction="#handleClear"
+                                        styleClass="secondary-button"/>
+                            </HBox>
+
+                        </VBox>
+
+                        <!-- Evaluation Result -->
+                        <VBox spacing="15"
+                              prefWidth="550"
+                              HBox.hgrow="ALWAYS"
+                              styleClass="panel">
+
+                            <Label text="Evaluation Result"
+                                   styleClass="card-title"/>
+
+                            <Label text="Selected Policy ID"
+                                   styleClass="field-label"/>
+
+                            <Label fx:id="policyIdLabel"
+                                   text="Not saved"
+                                   styleClass="detail-value"/>
+
+                            <Label text="Interpretation Status"
+                                   styleClass="field-label"/>
+
+                            <Label fx:id="resultLabel"
+                                   text="Not evaluated"
+                                   styleClass="result-status"/>
+
+                            <Separator/>
+
+                            <Label text="Evaluation Details"
+                                   styleClass="card-title"/>
+
+                            <TextArea fx:id="detailsArea"
+                                      editable="false"
+                                      wrapText="true"
+                                      prefHeight="210"
+                                      promptText="The interpretation result will appear here..."
+                                      styleClass="output-area"/>
+
+                            <Label
+                                    text="The rule is parsed into expressions and evaluated using the current city conditions."
+                                    wrapText="true"
+                                    styleClass="card-subtitle"/>
+
+                        </VBox>
+                    </HBox>
+
+                    <!-- Saved Policies -->
+                    <VBox spacing="14"
+                          maxWidth="1180"
+                          styleClass="panel">
+
+                        <HBox alignment="CENTER_LEFT"
+                              spacing="12">
+
+                            <Label text="Saved City Policies"
+                                   styleClass="card-title"/>
+
+                            <Region HBox.hgrow="ALWAYS"/>
+
+                            <Button text="Refresh"
+                                    onAction="#handleRefresh"
+                                    styleClass="secondary-button"/>
+                        </HBox>
+
+                        <TableView fx:id="policiesTable"
+                                   prefHeight="280">
+
+                            <columns>
+
+                                <TableColumn fx:id="policyIdColumn"
+                                             text="Policy ID"
+                                             prefWidth="110"/>
+
+                                <TableColumn fx:id="policyNameColumn"
+                                             text="Policy Name"
+                                             prefWidth="230"/>
+
+                                <TableColumn fx:id="ruleColumn"
+                                             text="DSL Rule"
+                                             prefWidth="550"/>
+
+                                <TableColumn fx:id="createdAtColumn"
+                                             text="Created At"
+                                             prefWidth="180"/>
+
+                            </columns>
+                        </TableView>
+
+                    </VBox>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

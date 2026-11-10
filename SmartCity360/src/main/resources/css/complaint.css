@@ -1,0 +1,132 @@
+
+.app-root {
+    -fx-background-color: #F4F7FB;
+    -fx-font-family: "Segoe UI";
+}
+
+.topbar {
+    -fx-background-color: white;
+    -fx-padding: 22 32;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 0 0 1 0;
+}
+
+.brand-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0F172A;
+}
+
+.brand-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748B;
+}
+
+.topbar-tag {
+    -fx-background-color: #EEF2FF;
+    -fx-text-fill: #1D4ED8;
+    -fx-padding: 10 14;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+}
+
+.status-chip {
+    -fx-background-color: #DCFCE7;
+    -fx-text-fill: #15803D;
+    -fx-padding: 10 14;
+    -fx-background-radius: 20;
+}
+
+.scroll-panel {
+    -fx-background-color: transparent;
+    -fx-background: #F4F7FB;
+}
+
+.scroll-panel > .viewport {
+    -fx-background-color: #F4F7FB;
+}
+
+.page-content {
+    -fx-padding: 35;
+}
+
+.page-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0F172A;
+}
+
+.page-subtitle,
+.card-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748B;
+}
+
+.panel {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-padding: 24;
+    -fx-border-radius: 16;
+    -fx-border-color: #E2E8F0;
+}
+
+.card-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0F172A;
+}
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+.form-field {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #D9E2EF;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10;
+}
+
+.form-field:focused {
+    -fx-border-color: #2563EB;
+}
+
+.primary-button {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 12 18;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #1D4ED8;
+}
+
+.secondary-button {
+    -fx-background-color: #EAF0F7;
+    -fx-text-fill: #0F172A;
+    -fx-padding: 12 18;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.output-box {
+    -fx-font-family: "Consolas";
+    -fx-font-size: 12px;
+}
+
+.status-label {
+    -fx-text-fill: #2563EB;
+    -fx-font-weight: bold;
+}
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 8;
+}
