@@ -15,16 +15,21 @@ import lk.rasheeda.patterns.security.DemoTokenValidator;
 import java.util.Base64;
 
 import lk.rasheeda.service.SecurityService;
-import lk.rasheeda.service.SecurityResult;
+import lk.rasheeda.model.security.SecurityResult;
 
 import lk.rasheeda.database.MeterReadingDAO;
-import lk.rasheeda.database.MeterReadingRow;
+import lk.rasheeda.model.security.MeterReadingRow;
 
-import lk.rasheeda.service.DemoKeyProvider;
+import lk.rasheeda.config.DemoKeyProvider;
 
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
+
+import java.nio.charset.StandardCharsets;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class SecurityDashboardController {
 
@@ -61,12 +66,20 @@ public class SecurityDashboardController {
     @FXML
     private Button recoverButton;
 
-    @FXML private TableView<MeterReadingRow> readingsTable;
+    @FXML
+    private Label executionLabel;
 
-    @FXML private TableColumn<MeterReadingRow, Number> idColumn;
-    @FXML private TableColumn<MeterReadingRow, String> meterIdColumn;
-    @FXML private TableColumn<MeterReadingRow, String> recordedAtColumn;
-    @FXML private TableColumn<MeterReadingRow, Number> payloadSizeColumn;
+    @FXML
+    private TableView<MeterReadingRow> readingsTable;
+
+    @FXML
+    private TableColumn<MeterReadingRow, Number> idColumn;
+    @FXML
+    private TableColumn<MeterReadingRow, String> meterIdColumn;
+    @FXML
+    private TableColumn<MeterReadingRow, String> recordedAtColumn;
+    @FXML
+    private TableColumn<MeterReadingRow, Number> payloadSizeColumn;
 
     private SecurityService securityService;
     private SecurityResult lastResult;
@@ -140,10 +153,28 @@ public class SecurityDashboardController {
                             && result.encrypted())
             );
 
-            String encoded = Base64.getEncoder()
-                    .encodeToString(result.payload());
 
-            outputArea.setText(encoded);
+            String displayData;
+
+// If data is compressed or encrypted,
+// display the binary payload as Base64.
+            if (result.compressed() || result.encrypted()) {
+
+                displayData = Base64.getEncoder()
+                        .encodeToString(result.payload());
+
+            } else {
+
+                // Original stream or Authentication Only
+                // Both return readable UTF-8 text.
+                displayData = new String(
+                        result.payload(),
+                        StandardCharsets.UTF_8
+                );
+            }
+
+            outputArea.setText(displayData);
+
 
             layerSummaryLabel.setText(
                     result.description()
@@ -212,6 +243,9 @@ public class SecurityDashboardController {
                     "Dashboard initialization failed", e
             );
         }
+
+        setupInputListeners();
+        updateLayerPreview();
     }
 
     private void refreshTable() throws Exception {
@@ -335,6 +369,97 @@ public class SecurityDashboardController {
     }
 
 
+    private void updateLayerPreview() {
+
+        List<String> layers = new ArrayList<>();
+
+        if (authenticationCheck.isSelected()) {
+            layers.add("Authenticate");
+        }
+
+        if (compressionCheck.isSelected()) {
+            layers.add("Compress");
+        }
+
+        if (encryptionCheck.isSelected()) {
+            layers.add("Encrypt");
+        }
+
+        if (layers.isEmpty()) {
+
+            executionLabel.setText(
+                    "No security layers selected"
+            );
+
+        } else {
+
+            executionLabel.setText(
+                    String.join(" → ", layers)
+            );
+        }
+    }
+
+
+    private void invalidateProcessedResult() {
+
+        lastResult = null;
+
+        saveButton.setDisable(true);
+
+        outputArea.clear();
+
+        layerSummaryLabel.setText(
+                "No processing performed yet."
+        );
+
+        statusLabel.setText(
+                "Input changed. Process the reading again."
+        );
+    }
+
+    private void setupInputListeners() {
+
+        // Detect input changes
+        meterIdField.textProperty().addListener(
+                (obs, oldValue, newValue) ->
+                        invalidateProcessedResult()
+        );
+
+        usageField.textProperty().addListener(
+                (obs, oldValue, newValue) ->
+                        invalidateProcessedResult()
+        );
+
+        tokenField.textProperty().addListener(
+                (obs, oldValue, newValue) ->
+                        invalidateProcessedResult()
+        );
+
+        // Detect layer changes
+        authenticationCheck.selectedProperty().addListener(
+                (obs, oldValue, newValue) -> {
+
+                    updateLayerPreview();
+                    invalidateProcessedResult();
+                }
+        );
+
+        compressionCheck.selectedProperty().addListener(
+                (obs, oldValue, newValue) -> {
+
+                    updateLayerPreview();
+                    invalidateProcessedResult();
+                }
+        );
+
+        encryptionCheck.selectedProperty().addListener(
+                (obs, oldValue, newValue) -> {
+
+                    updateLayerPreview();
+                    invalidateProcessedResult();
+                }
+        );
+    }
 
 
 }

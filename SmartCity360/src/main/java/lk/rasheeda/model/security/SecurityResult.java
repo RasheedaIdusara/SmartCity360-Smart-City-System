@@ -1,5 +1,5 @@
 
-package lk.rasheeda.service;
+package lk.rasheeda.model.security;
 
 public record SecurityResult(
         String meterId,

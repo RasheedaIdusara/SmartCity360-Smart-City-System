@@ -1,4 +1,4 @@
-package lk.rasheeda.database;
+package lk.rasheeda.model.security;
 
 public record MeterReadingRow(
         int id,

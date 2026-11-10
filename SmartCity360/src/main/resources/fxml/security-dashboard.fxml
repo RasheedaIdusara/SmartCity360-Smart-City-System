@@ -155,7 +155,8 @@
                             <Label text="Decorator Execution"
                                    styleClass="field-label"/>
 
-                            <Label text="Authenticate → Compress → Encrypt"
+                            <Label fx:id="executionLabel"
+                                   text="Authenticate → Compress → Encrypt"
                                    wrapText="true"
                                    styleClass="pipeline-label"/>
 

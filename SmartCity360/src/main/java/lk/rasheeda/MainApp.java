@@ -5,6 +5,9 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import lk.rasheeda.database.DatabaseInitializer;
+import lk.rasheeda.database.ZoneDatabaseInitializer;
+import lk.rasheeda.database.ZoneDemoDataSeeder;
 
 import java.util.Objects;
 
@@ -12,6 +15,12 @@ public class MainApp extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
+
+        // Part A - Security Database
+        DatabaseInitializer.initialize();
+
+        ZoneDatabaseInitializer.initialize();
+        ZoneDemoDataSeeder.seed();
 
         FXMLLoader loader = new FXMLLoader(
                 Objects.requireNonNull(

@@ -2,37 +2,53 @@ package lk.rasheeda.database;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.SQLException;
 import java.sql.Statement;
 
-public class DatabaseInitializer {
+import java.io.IOException;
 
-    public static void main(String[] args) throws Exception {
+public final class DatabaseInitializer {
 
-        Path dbfolder = Path.of("data");
-        Files.createDirectories(dbfolder);
+    private static final String DB_URL =
+            "jdbc:sqlite:data/smartcity360.db";
 
-        // SQLite database location
-        String url = "jdbc:sqlite:data/smartcity360.db";
+    private DatabaseInitializer() {
+    }
 
-        try (Connection connection = DriverManager.getConnection(url);
-             Statement statement = connection.createStatement()) {
+    public static void initialize()
+            throws SQLException, IOException {
 
-            String sql = """
-                    CREATE TABLE IF NOT EXISTS meter_readings (
-                        id INTEGER PRIMARY KEY AUTOINCREMENT,
-                        meter_id TEXT NOT NULL,
-                        protected_payload BLOB NOT NULL,
-                        recorded_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-                    )
-                    """;
+        // Create database directory if missing
+        Files.createDirectories(Path.of("data"));
+
+        String sql = """
+                CREATE TABLE IF NOT EXISTS meter_readings (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    meter_id TEXT NOT NULL,
+                    protected_payload BLOB NOT NULL,
+                    recorded_at TEXT NOT NULL
+                        DEFAULT CURRENT_TIMESTAMP
+                )
+                """;
+
+        try (Connection connection =
+                     DriverManager.getConnection(DB_URL);
+
+             Statement statement =
+                     connection.createStatement()) {
 
             statement.execute(sql);
 
-            System.out.println("Database initialized successfully!");
+            System.out.println(
+                    "Meter Readings table initialized!"
+            );
         }
-
     }
 
+    public static void main(String[] args) throws Exception {
+        initialize();
+    }
 }

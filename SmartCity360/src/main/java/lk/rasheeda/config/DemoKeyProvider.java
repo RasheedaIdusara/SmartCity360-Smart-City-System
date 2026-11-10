@@ -1,5 +1,5 @@
 
-package lk.rasheeda.service;
+package lk.rasheeda.config;
 
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;

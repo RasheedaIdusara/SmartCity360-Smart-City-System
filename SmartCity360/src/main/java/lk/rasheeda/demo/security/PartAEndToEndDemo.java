@@ -1,4 +1,6 @@
-package lk.rasheeda.patterns.security;
+package lk.rasheeda.demo.security;
+
+import lk.rasheeda.patterns.security.*;
 
 import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;

@@ -2,7 +2,8 @@
 package lk.rasheeda.service;
 
 import lk.rasheeda.database.MeterReadingDAO;
-import lk.rasheeda.database.MeterReadingRow;
+import lk.rasheeda.model.security.MeterReadingRow;
+import lk.rasheeda.model.security.SecurityResult;
 import lk.rasheeda.patterns.security.*;
 
 import javax.crypto.Cipher;

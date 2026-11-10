@@ -1,4 +1,8 @@
-package lk.rasheeda.patterns.security;
+package lk.rasheeda.demo.security;
+
+import lk.rasheeda.patterns.security.CompressionDecorator;
+import lk.rasheeda.patterns.security.DataStream;
+import lk.rasheeda.patterns.security.EnergyMeterStream;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;

@@ -7,34 +7,100 @@ public class ZoneDemo {
 
     public static void main(String[] args) {
 
-        // Create city hierarchy
+        // Create City
         City city = new City("Colombo City");
 
-        District district = new District("Central District");
+        // Create Districts
+        District central =
+                new District("Central District");
 
-        Street street = new Street("Main Street");
+        District north =
+                new District("North District");
 
-        Building buildingA = new Building("Building A", 125.5);
-        Building buildingB = new Building("Building B", 75.0);
+        // District A - Main Street
+        Street mainStreet = new Street("Main Street");
 
-        // Connect components
-        street.addBuilding(buildingA);
-        street.addBuilding(buildingB);
+        Building buildingA =
+                new Building("Building A", 125.5);
 
-        district.addStreet(street);
-        city.addDistrict(district);
+        Building buildingB =
+                new Building("Building B", 75.0);
 
-        // Test energy reporting
-        System.out.println("City Usage: "
-                + city.reportUsage() + " kWh");
+        mainStreet.addBuilding(buildingA);
+        mainStreet.addBuilding(buildingB);
 
-        // Test power shutdown
-        city.shutdownPower();
+        central.addStreet(mainStreet);
 
-        System.out.println("Building A: "
-                + buildingA.isPowerOn());
+        // District B - Lake Street
+        Street lakeStreet = new Street("Lake Street");
 
-        System.out.println("Building B: "
-                + buildingB.isPowerOn());
+        Building buildingC =
+                new Building("Building C", 50.0);
+
+        Building buildingD =
+                new Building("Building D", 65.0);
+
+        lakeStreet.addBuilding(buildingC);
+        lakeStreet.addBuilding(buildingD);
+
+        north.addStreet(lakeStreet);
+
+        // Add Districts to City
+        city.addDistrict(central);
+        city.addDistrict(north);
+
+        // Test recorded energy usage
+        System.out.println(
+                "City recorded usage: "
+                        + city.reportUsage() + " kWh"
+        );
+
+        System.out.println(
+                "Central recorded usage: "
+                        + central.reportUsage() + " kWh"
+        );
+
+        System.out.println(
+                "North recorded usage: "
+                        + north.reportUsage() + " kWh"
+        );
+
+        // Shutdown District A only
+        central.shutdownPower();
+
+        System.out.println(
+                "After central shutdown: A="
+                        + buildingA.isPowerOn()
+                        + ", B=" + buildingB.isPowerOn()
+                        + ", C=" + buildingC.isPowerOn()
+                        + ", D=" + buildingD.isPowerOn()
+        );
+
+        // Verify District B is unaffected
+        if (buildingA.isPowerOn()
+                || buildingB.isPowerOn()
+                || !buildingC.isPowerOn()
+                || !buildingD.isPowerOn()) {
+
+            throw new AssertionError(
+                    "District-level shutdown affected "
+                            + "the wrong buildings!"
+            );
+        }
+
+        // Restore District A
+        central.restorePower();
+
+        if (!buildingA.isPowerOn()
+                || !buildingB.isPowerOn()) {
+
+            throw new AssertionError(
+                    "District-level restore failed!"
+            );
+        }
+
+        System.out.println(
+                "District isolation and restore: PASS"
+        );
     }
 }

@@ -1,5 +1,7 @@
 package lk.rasheeda.database;
 
+import lk.rasheeda.model.security.MeterReadingRow;
+
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
