@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<BorderPane
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="lk.rasheeda.controller.StreetLightDashboardController"
+        styleClass="app-root">
+
+    <stylesheets>
+        <URL value="@../css/streetlight.css"/>
+    </stylesheets>
+
+    <!-- Header -->
+    <top>
+        <HBox spacing="18"
+              alignment="CENTER_LEFT"
+              styleClass="topbar">
+
+            <VBox spacing="4">
+                <Label text="SmartCity360"
+                       styleClass="brand-title"/>
+
+                <Label text="Urban Infrastructure Management"
+                       styleClass="brand-subtitle"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="PART D · FLYWEIGHT PATTERN"
+                   styleClass="topbar-tag"/>
+
+            <Label text="STREETLIGHT SYSTEM"
+                   styleClass="status-chip"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    styleClass="scroll-panel">
+
+            <content>
+                <VBox spacing="22"
+                      alignment="TOP_CENTER"
+                      styleClass="page-content">
+
+                    <!-- Page Title -->
+                    <VBox spacing="6" maxWidth="1180">
+                        <Label text="Streetlight Management"
+                               styleClass="page-title"/>
+
+                        <Label text="Manage smart streetlights using shared configurations."
+                               styleClass="page-subtitle"/>
+                    </VBox>
+
+                    <!-- Statistics -->
+                    <HBox spacing="16" maxWidth="1180">
+
+                        <VBox spacing="8"
+                              HBox.hgrow="ALWAYS"
+                              styleClass="stat-card">
+
+                            <Label text="Total Streetlights"
+                                   styleClass="stat-title"/>
+
+                            <Label fx:id="totalLightsLabel"
+                                   text="0"
+                                   styleClass="stat-value"/>
+                        </VBox>
+
+                        <VBox spacing="8"
+                              HBox.hgrow="ALWAYS"
+                              styleClass="stat-card">
+
+                            <Label text="Database Configurations"
+                                   styleClass="stat-title"/>
+
+                            <Label fx:id="databaseTypesLabel"
+                                   text="0"
+                                   styleClass="stat-value"/>
+                        </VBox>
+
+                        <VBox spacing="8"
+                              HBox.hgrow="ALWAYS"
+                              styleClass="stat-card">
+
+                            <Label text="Cached Flyweight Objects"
+                                   styleClass="stat-title"/>
+
+                            <Label fx:id="cachedTypesLabel"
+                                   text="0"
+                                   styleClass="stat-value"/>
+                        </VBox>
+
+                    </HBox>
+
+                    <!-- Add Form + Selected Light -->
+                    <HBox spacing="20"
+                          alignment="TOP_LEFT"
+                          maxWidth="1180">
+
+                        <!-- Add Streetlight Form -->
+                        <VBox spacing="12"
+                              prefWidth="550"
+                              HBox.hgrow="ALWAYS"
+                              styleClass="panel">
+
+                            <Label text="Add New Streetlight"
+                                   styleClass="card-title"/>
+
+                            <Label text="Enter configuration and location details."
+                                   styleClass="card-subtitle"/>
+
+                            <Label text="Technology"
+                                   styleClass="field-label"/>
+
+                            <ComboBox fx:id="technologyCombo"
+                                      promptText="Select technology"
+                                      maxWidth="Infinity"
+                                      styleClass="form-field"/>
+
+                            <Label text="Wattage (W)"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="wattageField"
+                                       promptText="e.g. 90"
+                                       styleClass="form-field"/>
+
+                            <Label text="Color Temperature (K)"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="temperatureField"
+                                       promptText="e.g. 6500"
+                                       styleClass="form-field"/>
+
+                            <HBox spacing="12">
+
+                                <VBox spacing="6"
+                                      HBox.hgrow="ALWAYS">
+
+                                    <Label text="Latitude"
+                                           styleClass="field-label"/>
+
+                                    <TextField fx:id="latitudeField"
+                                               promptText="e.g. 6.9271"
+                                               styleClass="form-field"/>
+                                </VBox>
+
+                                <VBox spacing="6"
+                                      HBox.hgrow="ALWAYS">
+
+                                    <Label text="Longitude"
+                                           styleClass="field-label"/>
+
+                                    <TextField fx:id="longitudeField"
+                                               promptText="e.g. 79.8612"
+                                               styleClass="form-field"/>
+                                </VBox>
+                            </HBox>
+
+                            <HBox spacing="12">
+                                <Button text="Add Streetlight"
+                                        onAction="#handleAddLight"
+                                        styleClass="primary-button"/>
+
+                                <Button text="Clear"
+                                        onAction="#handleClear"
+                                        styleClass="secondary-button"/>
+                            </HBox>
+                        </VBox>
+
+                        <!-- Selected Streetlight -->
+                        <VBox spacing="15"
+                              prefWidth="550"
+                              HBox.hgrow="ALWAYS"
+                              styleClass="panel">
+
+                            <Label text="Selected Streetlight"
+                                   styleClass="card-title"/>
+
+                            <Label text="Streetlight ID"
+                                   styleClass="field-label"/>
+
+                            <Label fx:id="selectedLightIdLabel"
+                                   text="--"
+                                   styleClass="detail-value"/>
+
+                            <Label text="Current Status"
+                                   styleClass="field-label"/>
+
+                            <Label fx:id="selectedStatusLabel"
+                                   text="No streetlight selected"
+                                   styleClass="status-label"/>
+
+                            <Label text="Configuration"
+                                   styleClass="field-label"/>
+
+                            <Label fx:id="selectedTypeLabel"
+                                   text="--"
+                                   styleClass="detail-value"/>
+
+                            <Label text="Location"
+                                   styleClass="field-label"/>
+
+                            <Label fx:id="selectedLocationLabel"
+                                   text="--"
+                                   styleClass="detail-value"/>
+
+                            <Separator/>
+
+                            <Label text="Streetlight Controls"
+                                   styleClass="card-title"/>
+
+                            <HBox spacing="12">
+
+                                <Button text="Turn ON"
+                                        onAction="#handleTurnOn"
+                                        styleClass="on-button"/>
+
+                                <Button text="Turn OFF"
+                                        onAction="#handleTurnOff"
+                                        styleClass="off-button"/>
+                            </HBox>
+
+                            <Label text="Select a streetlight from the table to control it."
+                                   styleClass="card-subtitle"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Stored Streetlights Table -->
+                    <VBox spacing="14"
+                          maxWidth="1180"
+                          styleClass="panel">
+
+                        <HBox spacing="12"
+                              alignment="CENTER_LEFT">
+
+                            <Label text="Stored Streetlights"
+                                   styleClass="card-title"/>
+
+                            <Region HBox.hgrow="ALWAYS"/>
+
+                            <Button text="Refresh"
+                                    onAction="#handleRefresh"
+                                    styleClass="secondary-button"/>
+                        </HBox>
+
+                        <TableView fx:id="lightsTable"
+                                   prefHeight="320">
+
+                            <columns>
+
+                                <TableColumn fx:id="idColumn"
+                                             text="Light ID"
+                                             prefWidth="170"/>
+
+                                <TableColumn fx:id="technologyColumn"
+                                             text="Technology"
+                                             prefWidth="140"/>
+
+                                <TableColumn fx:id="wattageColumn"
+                                             text="Wattage"
+                                             prefWidth="110"/>
+
+                                <TableColumn fx:id="temperatureColumn"
+                                             text="Color (K)"
+                                             prefWidth="125"/>
+
+                                <TableColumn fx:id="latitudeColumn"
+                                             text="Latitude"
+                                             prefWidth="140"/>
+
+                                <TableColumn fx:id="longitudeColumn"
+                                             text="Longitude"
+                                             prefWidth="140"/>
+
+                                <TableColumn fx:id="statusColumn"
+                                             text="Status"
+                                             prefWidth="110"/>
+
+                            </columns>
+                        </TableView>
+
+                    </VBox>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>
