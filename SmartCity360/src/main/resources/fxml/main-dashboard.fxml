@@ -2,139 +2,338 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import java.net.URL?>
 
 <BorderPane
         xmlns:fx="http://javafx.com/fxml/1"
         fx:controller="lk.rasheeda.controller.MainDashboardController"
-        style="-fx-background-color: #F4F7FB;">
+        styleClass="main-root">
 
-    <!-- Navigation Header -->
+    <stylesheets>
+        <URL value="@../css/main-dashboard.css"/>
+    </stylesheets>
+
+    <!-- Main Header -->
     <top>
         <VBox spacing="0">
 
             <HBox alignment="CENTER_LEFT"
-                  spacing="15"
-                  style="-fx-background-color: white;
-                         -fx-padding: 18 28;">
+                  spacing="18"
+                  styleClass="main-header">
 
                 <VBox spacing="4">
                     <Label text="SmartCity360"
-                           style="-fx-font-size: 23px;
-                                  -fx-font-weight: bold;
-                                  -fx-text-fill: #0F172A;"/>
+                           styleClass="brand-title"/>
 
-                    <Label text="Urban Infrastructure Management"
-                           style="-fx-text-fill: #64748B;"/>
+                    <Label
+                            text="Urban Infrastructure Management"
+                            styleClass="brand-subtitle"/>
                 </VBox>
 
                 <Region HBox.hgrow="ALWAYS"/>
 
-                <Label text="OODP II PROJECT"
-                       style="-fx-text-fill: #2563EB;
-                              -fx-font-weight: bold;"/>
+                <Label text="OODP II"
+                       styleClass="project-tag"/>
             </HBox>
 
-            <!-- Module Navigation -->
-            <HBox spacing="10"
+            <!-- Navigation -->
+            <HBox spacing="8"
                   alignment="CENTER_LEFT"
-                  style="-fx-padding: 12 28;
-                         -fx-background-color: #EAF0F7;">
+                  styleClass="navigation-bar">
 
-                <Button text="Home"
-                        onAction="#showHome"/>
+                <Button fx:id="homeNavButton"
+                        text="Home"
+                        onAction="#showHome"
+                        styleClass="nav-button"/>
 
-                <Button text="Security"
-                        onAction="#showSecurity"/>
+                <Button fx:id="securityNavButton"
+                        text="Security"
+                        onAction="#showSecurity"
+                        styleClass="nav-button"/>
 
-                <Button text="Zones"
-                        onAction="#showZones"/>
+                <Button fx:id="zonesNavButton"
+                        text="Zones"
+                        onAction="#showZones"
+                        styleClass="nav-button"/>
 
-                <Button text="Complaints"
-                        onAction="#showComplaints"/>
+                <Button fx:id="complaintsNavButton"
+                        text="Complaints"
+                        onAction="#showComplaints"
+                        styleClass="nav-button"/>
 
-                <Button text="Streetlights"
-                        onAction="#showStreetlights"/>
+                <Button fx:id="streetlightsNavButton"
+                        text="Streetlights"
+                        onAction="#showStreetlights"
+                        styleClass="nav-button"/>
 
-                <Button text="Policies"
-                        onAction="#showPolicies"/>
+                <Button fx:id="policiesNavButton"
+                        text="Policies"
+                        onAction="#showPolicies"
+                        styleClass="nav-button"/>
 
             </HBox>
         </VBox>
     </top>
 
-    <!-- Dynamic Content -->
+    <!-- Dynamic Page Container -->
     <center>
         <StackPane fx:id="pageContainer">
 
-            <!-- Default Home Screen -->
+            <!-- Home Dashboard -->
             <ScrollPane fitToWidth="true"
-                        hbarPolicy="NEVER">
+                        hbarPolicy="NEVER"
+                        styleClass="home-scroll">
 
                 <content>
-                    <VBox spacing="24"
-                          style="-fx-padding: 35;
-                                 -fx-background-color: #F4F7FB;">
+                    <VBox spacing="26"
+                          alignment="TOP_CENTER"
+                          styleClass="home-content">
 
-                        <VBox spacing="8">
-
-                            <Label text="Welcome to SmartCity360"
-                                   style="-fx-font-size: 28px;
-                                          -fx-font-weight: bold;
-                                          -fx-text-fill: #0F172A;"/>
+                        <!-- Welcome -->
+                        <VBox spacing="8" maxWidth="1180">
 
                             <Label
-                                    text="An integrated smart city management platform powered by Object-Oriented Design Patterns."
-                                    wrapText="true"
-                                    style="-fx-text-fill: #64748B;"/>
+                                    text="Smart City Overview"
+                                    styleClass="page-title"/>
+
+                            <Label
+                                    text="Manage city infrastructure through five object-oriented design patterns."
+                                    styleClass="page-subtitle"/>
                         </VBox>
 
-                        <Separator/>
+                        <!-- Statistics -->
+                        <HBox spacing="16" maxWidth="1180">
 
-                        <Label text="Management Modules"
-                               style="-fx-font-size: 19px;
-                                      -fx-font-weight: bold;"/>
+                            <VBox spacing="8"
+                                  HBox.hgrow="ALWAYS"
+                                  styleClass="stat-card">
 
-                        <VBox spacing="15">
+                                <Label text="5 / 5"
+                                       styleClass="stat-value"/>
 
-                            <Label text="PART A - Security Management"
-                                   style="-fx-font-size: 16px;
-                                          -fx-font-weight: bold;"/>
+                                <Label text="Design Patterns"
+                                       styleClass="stat-label"/>
+                            </VBox>
 
-                            <Label text="Decorator Pattern - Secure data streams using authentication, compression and encryption."/>
+                            <VBox spacing="8"
+                                  HBox.hgrow="ALWAYS"
+                                  styleClass="stat-card">
 
-                            <Separator/>
+                                <Label fx:id="complaintCountLabel"
+                                       text="--"
+                                       styleClass="stat-value"/>
 
-                            <Label text="PART B - Smart Zone Management"
-                                   style="-fx-font-size: 16px;
-                                          -fx-font-weight: bold;"/>
+                                <Label text="Stored Complaints"
+                                       styleClass="stat-label"/>
+                            </VBox>
 
-                            <Label text="Composite Pattern - Manage hierarchical city zones and power operations."/>
+                            <VBox spacing="8"
+                                  HBox.hgrow="ALWAYS"
+                                  styleClass="stat-card">
 
-                            <Separator/>
+                                <Label fx:id="streetlightCountLabel"
+                                       text="--"
+                                       styleClass="stat-value"/>
 
-                            <Label text="PART C - Complaint Management"
-                                   style="-fx-font-size: 16px;
-                                          -fx-font-weight: bold;"/>
+                                <Label text="Registered Streetlights"
+                                       styleClass="stat-label"/>
+                            </VBox>
 
-                            <Label text="Chain of Responsibility - Escalate citizen complaints through multiple handlers."/>
+                            <VBox spacing="8"
+                                  HBox.hgrow="ALWAYS"
+                                  styleClass="stat-card">
 
-                            <Separator/>
+                                <Label fx:id="policyCountLabel"
+                                       text="--"
+                                       styleClass="stat-value"/>
 
-                            <Label text="PART D - Streetlight Management"
-                                   style="-fx-font-size: 16px;
-                                          -fx-font-weight: bold;"/>
+                                <Label text="Saved City Policies"
+                                       styleClass="stat-label"/>
+                            </VBox>
 
-                            <Label text="Flyweight Pattern - Reuse shared configurations across streetlights."/>
+                        </HBox>
 
-                            <Separator/>
+                        <!-- Modules Section -->
+                        <VBox spacing="16" maxWidth="1180">
 
-                            <Label text="PART E - City Policy Interpreter"
-                                   style="-fx-font-size: 16px;
-                                          -fx-font-weight: bold;"/>
+                            <VBox spacing="5">
 
-                            <Label text="Interpreter Pattern - Evaluate city policies written in a domain-specific language."/>
+                                <Label text="Management Modules"
+                                       styleClass="section-title"/>
 
+                                <Label
+                                        text="Select a module to explore its design pattern implementation."
+                                        styleClass="page-subtitle"/>
+                            </VBox>
+
+                            <GridPane hgap="16" vgap="16">
+
+                                <columnConstraints>
+                                    <ColumnConstraints
+                                            percentWidth="33.33"
+                                            hgrow="ALWAYS"/>
+
+                                    <ColumnConstraints
+                                            percentWidth="33.33"
+                                            hgrow="ALWAYS"/>
+
+                                    <ColumnConstraints
+                                            percentWidth="33.34"
+                                            hgrow="ALWAYS"/>
+                                </columnConstraints>
+
+                                <children>
+
+                                    <!-- Part A -->
+                                    <VBox spacing="12"
+                                          GridPane.columnIndex="0"
+                                          GridPane.rowIndex="0"
+                                          styleClass="module-card">
+
+                                        <Label text="PART A · DECORATOR"
+                                               styleClass="pattern-tag"/>
+
+                                        <Label
+                                                text="Security Management"
+                                                styleClass="module-title"/>
+
+                                        <Label
+                                                text="Secure energy meter data streams with authentication, compression and encryption."
+                                                wrapText="true"
+                                                styleClass="module-description"/>
+
+                                        <Region VBox.vgrow="ALWAYS"/>
+
+                                        <Button
+                                                text="Open Security"
+                                                onAction="#showSecurity"
+                                                styleClass="module-button"/>
+                                    </VBox>
+
+                                    <!-- Part B -->
+                                    <VBox spacing="12"
+                                          GridPane.columnIndex="1"
+                                          GridPane.rowIndex="0"
+                                          styleClass="module-card">
+
+                                        <Label text="PART B · COMPOSITE"
+                                               styleClass="pattern-tag"/>
+
+                                        <Label
+                                                text="Smart Zone Management"
+                                                styleClass="module-title"/>
+
+                                        <Label
+                                                text="Manage city zones, buildings and hierarchical power operations."
+                                                wrapText="true"
+                                                styleClass="module-description"/>
+
+                                        <Region VBox.vgrow="ALWAYS"/>
+
+                                        <Button
+                                                text="Open Zones"
+                                                onAction="#showZones"
+                                                styleClass="module-button"/>
+                                    </VBox>
+
+                                    <!-- Part C -->
+                                    <VBox spacing="12"
+                                          GridPane.columnIndex="2"
+                                          GridPane.rowIndex="0"
+                                          styleClass="module-card">
+
+                                        <Label
+                                                text="PART C · CHAIN OF RESPONSIBILITY"
+                                                styleClass="pattern-tag"/>
+
+                                        <Label
+                                                text="Complaint Management"
+                                                styleClass="module-title"/>
+
+                                        <Label
+                                                text="Process citizen complaints through severity-based escalation."
+                                                wrapText="true"
+                                                styleClass="module-description"/>
+
+                                        <Region VBox.vgrow="ALWAYS"/>
+
+                                        <Button
+                                                text="Open Complaints"
+                                                onAction="#showComplaints"
+                                                styleClass="module-button"/>
+                                    </VBox>
+
+                                    <!-- Part D -->
+                                    <VBox spacing="12"
+                                          GridPane.columnIndex="0"
+                                          GridPane.rowIndex="1"
+                                          styleClass="module-card">
+
+                                        <Label text="PART D · FLYWEIGHT"
+                                               styleClass="pattern-tag"/>
+
+                                        <Label
+                                                text="Streetlight Management"
+                                                styleClass="module-title"/>
+
+                                        <Label
+                                                text="Manage streetlights using memory-efficient shared configurations."
+                                                wrapText="true"
+                                                styleClass="module-description"/>
+
+                                        <Region VBox.vgrow="ALWAYS"/>
+
+                                        <Button
+                                                text="Open Streetlights"
+                                                onAction="#showStreetlights"
+                                                styleClass="module-button"/>
+                                    </VBox>
+
+                                    <!-- Part E -->
+                                    <VBox spacing="12"
+                                          GridPane.columnIndex="1"
+                                          GridPane.rowIndex="1"
+                                          styleClass="module-card">
+
+                                        <Label text="PART E · INTERPRETER"
+                                               styleClass="pattern-tag"/>
+
+                                        <Label
+                                                text="City Policy Interpreter"
+                                                styleClass="module-title"/>
+
+                                        <Label
+                                                text="Create and evaluate city policies using a domain-specific language."
+                                                wrapText="true"
+                                                styleClass="module-description"/>
+
+                                        <Region VBox.vgrow="ALWAYS"/>
+
+                                        <Button
+                                                text="Open Policies"
+                                                onAction="#showPolicies"
+                                                styleClass="module-button"/>
+                                    </VBox>
+
+                                </children>
+                            </GridPane>
                         </VBox>
+
+                        <!-- Footer -->
+                        <HBox alignment="CENTER_LEFT"
+                              maxWidth="1180">
+
+                            <Label
+                                    fx:id="overviewStatusLabel"
+                                    text="Loading dashboard statistics..."
+                                    styleClass="footer-text"/>
+
+                            <Region HBox.hgrow="ALWAYS"/>
+
+                            <Label
+                                    text="SmartCity360 · JavaFX · SQLite"
+                                    styleClass="footer-text"/>
+                        </HBox>
 
                     </VBox>
                 </content>
