@@ -1,6 +1,8 @@
 # SmartCity360 — Urban Infrastructure Management
 
-![SmartCity360 project cover](docs/images/cover.png)
+<img width="1600" height="900" alt="smartcity360-cover" src="https://github.com/user-attachments/assets/26bc15ff-31dd-4dfa-b0ed-8ce0fff11c17" />
+
+
 ## Overview
 
 SmartCity360 is a JavaFX desktop application that demonstrates how five object-oriented design patterns can address practical urban infrastructure management challenges. It integrates energy meter security, hierarchical city zones, citizen complaint escalation, streetlight configuration sharing, and dynamic policy evaluation into a single application.
