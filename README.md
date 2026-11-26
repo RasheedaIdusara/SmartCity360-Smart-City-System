@@ -35,19 +35,6 @@ NOISE <= 60 AND PARKING BETWEEN 8 AND 18
 
 With a noise level of 55 dB and current hour 14, this policy evaluates to `true`.
 
-## Screenshots
-
-### Smart City Overview
-
-![Main dashboard](docs/images/dashboard.png)
-
-### Complaint Management
-
-![Complaint management and escalation](docs/images/complaint.png)
-
-### City Policy Interpreter
-
-![Policy editor](docs/images/policy.png)
 
 ## Technology stack
 
